@@ -1,0 +1,50 @@
+{
+  "plain": {
+    "model": "student_plain",
+    "acc": 0.7577,
+    "params": 100638,
+    "nonzero": 100638,
+    "size_dense_kb": 397.0361328125,
+    "macs_dense": 1957464,
+    "macs_effective": 1957464,
+    "energy_dense_uj": 73.41265440000001,
+    "energy_effective_uj": 73.41265440000001,
+    "lat_bs1": {
+      "median": 0.2581999942776747,
+      "min": 0.2351000002818182,
+      "max": 0.26795000303536654
+    },
+    "lat_bs64": {
+      "median": 11.579250000067987,
+      "min": 11.42805000563385,
+      "max": 11.810400006652344
+    },
+    "train_s": 2.759185199989588,
+    "samples_seen": 10000
+  },
+  "kd": {
+    "model": "student_kd",
+    "acc": 0.738,
+    "params": 100638,
+    "nonzero": 100638,
+    "size_dense_kb": 396.9892578125,
+    "macs_dense": 1957464,
+    "macs_effective": 1957464,
+    "energy_dense_uj": 73.41265440000001,
+    "energy_effective_uj": 73.41265440000001,
+    "lat_bs1": {
+      "median": 0.2714500005822629,
+      "min": 0.26744999922811985,
+      "max": 0.280850006674882
+    },
+    "lat_bs64": {
+      "median": 11.199199987458996,
+      "min": 11.12374999502208,
+      "max": 11.549450005986728
+    },
+    "train_s": 2.8083007000095677,
+    "samples_seen": 10000,
+    "T": 4.0,
+    "alpha": 0.5
+  }
+}

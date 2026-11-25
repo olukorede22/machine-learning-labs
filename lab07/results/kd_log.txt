@@ -1,0 +1,12 @@
+teacher acc 0.9255
+seed 1: plain 0.9098  KD 0.9076  diff -0.0022  (183s)
+seed 2: plain 0.9114  KD 0.9084  diff -0.0030  (179s)
+seed 3: plain 0.9089  KD 0.9076  diff -0.0013  (183s)
+## Distillation across seeds (T=4, alpha=0.5, 8 epochs)
+
+| seed | plain student % | KD student % | KD - plain (pp) |
+|---|---|---|---|
+| 1 | 90.98 | 90.76 | -0.22 |
+| 2 | 91.14 | 90.84 | -0.30 |
+| 3 | 90.89 | 90.76 | -0.13 |
+| **mean +/- std** | **91.00 +/- 0.13** | **90.79 +/- 0.05** | **-0.22 +/- 0.09** |

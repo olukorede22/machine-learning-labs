@@ -1,0 +1,146 @@
+[
+  {
+    "sparsity": 0.0,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 171.17900006269338
+  },
+  {
+    "sparsity": 0.0,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 1932.9389999711566
+  },
+  {
+    "sparsity": 0.0,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 943.0545001123392
+  },
+  {
+    "sparsity": 0.0,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 2991.6275002506154
+  },
+  {
+    "sparsity": 0.25,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 144.08899983209267
+  },
+  {
+    "sparsity": 0.25,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 1076.2864999378507
+  },
+  {
+    "sparsity": 0.25,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 688.4025001454575
+  },
+  {
+    "sparsity": 0.25,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 1980.996999918716
+  },
+  {
+    "sparsity": 0.5,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 154.90449982280552
+  },
+  {
+    "sparsity": 0.5,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 911.5785001085897
+  },
+  {
+    "sparsity": 0.5,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 998.1704999972862
+  },
+  {
+    "sparsity": 0.5,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 1680.9575001843768
+  },
+  {
+    "sparsity": 0.75,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 158.10149989192723
+  },
+  {
+    "sparsity": 0.75,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 600.6820001402957
+  },
+  {
+    "sparsity": 0.75,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 964.6420000990474
+  },
+  {
+    "sparsity": 0.75,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 895.2310001859587
+  },
+  {
+    "sparsity": 0.9,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 146.59749990642013
+  },
+  {
+    "sparsity": 0.9,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 139.70000009067007
+  },
+  {
+    "sparsity": 0.9,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 985.762500022247
+  },
+  {
+    "sparsity": 0.9,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 416.8734999439039
+  },
+  {
+    "sparsity": 0.95,
+    "bs": 1,
+    "kernel": "dense",
+    "us": 163.1589998396521
+  },
+  {
+    "sparsity": 0.95,
+    "bs": 1,
+    "kernel": "csr",
+    "us": 62.53900005503965
+  },
+  {
+    "sparsity": 0.95,
+    "bs": 64,
+    "kernel": "dense",
+    "us": 989.5799998957955
+  },
+  {
+    "sparsity": 0.95,
+    "bs": 64,
+    "kernel": "csr",
+    "us": 194.8985000126413
+  }
+]

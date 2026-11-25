@@ -1,0 +1,217 @@
+train (60000, 1, 28, 28)  test (10000, 1, 28, 28)
+
+=== 1. Baseline (teacher) ===
+baseline params: 967,406
+  [baseline] epoch 1/8  loss 0.4715  test acc 0.8824
+  [baseline] epoch 2/8  loss 0.2825  test acc 0.8985
+  [baseline] epoch 3/8  loss 0.2317  test acc 0.9153
+  [baseline] epoch 4/8  loss 0.2003  test acc 0.9163
+  [baseline] epoch 5/8  loss 0.1762  test acc 0.9179
+  [baseline] epoch 6/8  loss 0.1567  test acc 0.9243
+  [baseline] epoch 7/8  loss 0.1373  test acc 0.9249
+  [baseline] epoch 8/8  loss 0.1161  test acc 0.9255
+/home/claude/lab07/lab07_compression.py:173: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  csr = w2d.to_sparse_csr()
+{"acc": 0.9255, "params": 967406, "size_dense_kb": 3782.8330078125, "lat_bs1": {"median": 0.7374510000772716, "p90": 0.8145399999648362}, "lat_bs64": {"median": 21.57250700008717, "p90": 21.996612000066307}}
+
+=== 2a. Unstructured magnitude pruning (global and per-layer) ===
+  global s=0.00  acc before FT 0.9255  after FT 0.9255  lat bs1 0.770 ms
+  [global s=0.25] epoch 1/3  loss 0.0809  test acc 0.9306
+  [global s=0.25] epoch 2/3  loss 0.0639  test acc 0.9323
+  [global s=0.25] epoch 3/3  loss 0.0557  test acc 0.9299
+  global s=0.25  acc before FT 0.9253  after FT 0.9299  lat bs1 0.784 ms
+  [global s=0.5] epoch 1/3  loss 0.0788  test acc 0.9314
+  [global s=0.5] epoch 2/3  loss 0.0636  test acc 0.9315
+  [global s=0.5] epoch 3/3  loss 0.0527  test acc 0.9312
+  global s=0.50  acc before FT 0.9247  after FT 0.9312  lat bs1 0.739 ms
+  [global s=0.75] epoch 1/3  loss 0.0830  test acc 0.9312
+  [global s=0.75] epoch 2/3  loss 0.0672  test acc 0.9321
+  [global s=0.75] epoch 3/3  loss 0.0589  test acc 0.9324
+  global s=0.75  acc before FT 0.9173  after FT 0.9324  lat bs1 0.753 ms
+  [global s=0.9] epoch 1/3  loss 0.1448  test acc 0.9264
+  [global s=0.9] epoch 2/3  loss 0.1071  test acc 0.9288
+  [global s=0.9] epoch 3/3  loss 0.0944  test acc 0.9285
+  global s=0.90  acc before FT 0.8220  after FT 0.9285  lat bs1 0.705 ms
+  [global s=0.95] epoch 1/3  loss 0.2811  test acc 0.9177
+  [global s=0.95] epoch 2/3  loss 0.1731  test acc 0.9204
+  [global s=0.95] epoch 3/3  loss 0.1531  test acc 0.9240
+  global s=0.95  acc before FT 0.6947  after FT 0.9240  lat bs1 0.722 ms
+  layer  s=0.00  acc before FT 0.9255  after FT 0.9255  lat bs1 0.750 ms
+  [layer s=0.25] epoch 1/3  loss 0.0803  test acc 0.9313
+  [layer s=0.25] epoch 2/3  loss 0.0657  test acc 0.9296
+  [layer s=0.25] epoch 3/3  loss 0.0552  test acc 0.9317
+  layer  s=0.25  acc before FT 0.9229  after FT 0.9317  lat bs1 0.715 ms
+  [layer s=0.5] epoch 1/3  loss 0.0948  test acc 0.9320
+  [layer s=0.5] epoch 2/3  loss 0.0733  test acc 0.9326
+  [layer s=0.5] epoch 3/3  loss 0.0622  test acc 0.9307
+  layer  s=0.50  acc before FT 0.9054  after FT 0.9307  lat bs1 0.766 ms
+  [layer s=0.75] epoch 1/3  loss 0.2086  test acc 0.9220
+  [layer s=0.75] epoch 2/3  loss 0.1373  test acc 0.9253
+  [layer s=0.75] epoch 3/3  loss 0.1172  test acc 0.9266
+  layer  s=0.75  acc before FT 0.7338  after FT 0.9266  lat bs1 0.738 ms
+  [layer s=0.9] epoch 1/3  loss 0.5558  test acc 0.8794
+  [layer s=0.9] epoch 2/3  loss 0.3096  test acc 0.9004
+  [layer s=0.9] epoch 3/3  loss 0.2634  test acc 0.9077
+  layer  s=0.90  acc before FT 0.4470  after FT 0.9077  lat bs1 0.530 ms
+  [layer s=0.95] epoch 1/3  loss 0.9954  test acc 0.7978
+  [layer s=0.95] epoch 2/3  loss 0.5142  test acc 0.8420
+  [layer s=0.95] epoch 3/3  loss 0.4359  test acc 0.8624
+  layer  s=0.95  acc before FT 0.1646  after FT 0.8624  lat bs1 0.704 ms
+
+=== 2b. Structured pruning (whole filters by L2 norm) ===
+  [structured 0.1] epoch 1/3  loss 0.0851  test acc 0.9278
+  [structured 0.1] epoch 2/3  loss 0.0701  test acc 0.9306
+  [structured 0.1] epoch 3/3  loss 0.0581  test acc 0.9285
+  filters -10%  widths {'c1': 14, 'c2': 29, 'c3': 58, 'hidden': 300, 'p_drop': 0.25}  params 874,929  acc before 0.9197 after 0.9285  lat bs1 0.654 ms
+  [structured 0.25] epoch 1/3  loss 0.1071  test acc 0.9294
+  [structured 0.25] epoch 2/3  loss 0.0836  test acc 0.9333
+  [structured 0.25] epoch 3/3  loss 0.0725  test acc 0.9296
+  filters -25%  widths {'c1': 12, 'c2': 24, 'c3': 48, 'hidden': 300, 'p_drop': 0.25}  params 722,062  acc before 0.8728 after 0.9296  lat bs1 0.552 ms
+  [structured 0.5] epoch 1/3  loss 0.1653  test acc 0.9263
+  [structured 0.5] epoch 2/3  loss 0.1241  test acc 0.9272
+  [structured 0.5] epoch 3/3  loss 0.1076  test acc 0.9267
+  filters -50%  widths {'c1': 8, 'c2': 16, 'c3': 32, 'hidden': 300, 'p_drop': 0.25}  params 479,598  acc before 0.8314 after 0.9267  lat bs1 0.347 ms
+
+=== 3. Dense vs sparse kernel benchmark (fc1 weight) ===
+  s=0.00 bs= 1 dense    171.2 us
+  s=0.00 bs= 1 csr     1932.9 us
+  s=0.00 bs=64 dense    943.1 us
+  s=0.00 bs=64 csr     2991.6 us
+  s=0.25 bs= 1 dense    144.1 us
+  s=0.25 bs= 1 csr     1076.3 us
+  s=0.25 bs=64 dense    688.4 us
+  s=0.25 bs=64 csr     1981.0 us
+  s=0.50 bs= 1 dense    154.9 us
+  s=0.50 bs= 1 csr      911.6 us
+  s=0.50 bs=64 dense    998.2 us
+  s=0.50 bs=64 csr     1681.0 us
+  s=0.75 bs= 1 dense    158.1 us
+  s=0.75 bs= 1 csr      600.7 us
+  s=0.75 bs=64 dense    964.6 us
+  s=0.75 bs=64 csr      895.2 us
+  s=0.90 bs= 1 dense    146.6 us
+  s=0.90 bs= 1 csr      139.7 us
+  s=0.90 bs=64 dense    985.8 us
+  s=0.90 bs=64 csr      416.9 us
+  s=0.95 bs= 1 dense    163.2 us
+  s=0.95 bs= 1 csr       62.5 us
+  s=0.95 bs=64 dense    989.6 us
+  s=0.95 bs=64 csr      194.9 us
+
+=== 4. Knowledge distillation ===
+student params: 100,638
+  [student plain] epoch 1/8  loss 0.6335  test acc 0.8524
+  [student plain] epoch 2/8  loss 0.4003  test acc 0.8768
+  [student plain] epoch 3/8  loss 0.3498  test acc 0.8821
+  [student plain] epoch 4/8  loss 0.3154  test acc 0.8866
+  [student plain] epoch 5/8  loss 0.2902  test acc 0.8971
+  [student plain] epoch 6/8  loss 0.2686  test acc 0.9039
+  [student plain] epoch 7/8  loss 0.2508  test acc 0.9082
+  [student plain] epoch 8/8  loss 0.2338  test acc 0.9081
+  [student KD] epoch 1/8  loss 2.8031  test acc 0.8403
+  [student KD] epoch 2/8  loss 1.3650  test acc 0.8700
+  [student KD] epoch 3/8  loss 1.1107  test acc 0.8795
+  [student KD] epoch 4/8  loss 0.9451  test acc 0.8875
+  [student KD] epoch 5/8  loss 0.8443  test acc 0.8963
+  [student KD] epoch 6/8  loss 0.7743  test acc 0.8998
+  [student KD] epoch 7/8  loss 0.7119  test acc 0.8984
+  [student KD] epoch 8/8  loss 0.6763  test acc 0.9061
+
+=== Re-timing every model interleaved (reduces drift / noise between runs) ===
+# Lab 7 results  (torch 2.15.0+cu132, x86_64, latency with 1 thread(s))
+
+## All models
+
+| model | test acc % | params | non-zero | dense .pt KB | CSR KB | gzip KB | MMACs dense | MMACs eff. | lat bs1 ms | lat bs64 ms | energy est. uJ/img |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 92.55 | 967,406 | 967,406 | 3783 | 7564 | 3523 | 8.28 | 8.28 | 0.776 | 21.79 | 657.2 |
+| global_s0 | 92.55 | 967,406 | 967,406 | 3783 | 7564 | 3523 | 8.28 | 8.28 | 0.736 | 21.33 | 657.2 |
+| global_s25 | 92.99 | 967,406 | 725,660 | 3783 | 5675 | 2879 | 8.28 | 7.49 | 0.800 | 20.62 | 498.9 |
+| global_s50 | 93.12 | 967,406 | 483,914 | 3783 | 3787 | 2073 | 8.28 | 6.61 | 0.724 | 19.24 | 340.1 |
+| global_s75 | 93.24 | 967,406 | 242,168 | 3783 | 1898 | 1207 | 8.28 | 4.91 | 0.714 | 18.24 | 177.6 |
+| global_s90 | 92.85 | 967,406 | 97,121 | 3783 | 765 | 644 | 8.28 | 2.98 | 0.777 | 22.16 | 75.9 |
+| global_s95 | 92.40 | 967,406 | 48,772 | 3783 | 387 | 435 | 8.28 | 2.00 | 0.744 | 22.07 | 40.4 |
+| layer_s0 | 92.55 | 967,406 | 967,406 | 3783 | 7564 | 3523 | 8.28 | 8.28 | 0.738 | 21.38 | 657.2 |
+| layer_s25 | 93.17 | 967,406 | 725,660 | 3783 | 5675 | 2879 | 8.28 | 6.21 | 0.734 | 21.15 | 493.0 |
+| layer_s50 | 93.07 | 967,406 | 483,914 | 3783 | 3787 | 2076 | 8.28 | 4.14 | 0.748 | 21.19 | 328.8 |
+| layer_s75 | 92.66 | 967,406 | 242,168 | 3783 | 1898 | 1212 | 8.28 | 2.07 | 0.752 | 21.80 | 164.5 |
+| layer_s90 | 90.77 | 967,406 | 97,122 | 3783 | 765 | 650 | 8.28 | 0.83 | 0.739 | 20.78 | 66.0 |
+| layer_s95 | 86.24 | 967,406 | 48,773 | 3783 | 387 | 439 | 8.28 | 0.42 | 0.767 | 21.30 | 33.1 |
+| structured_f10 | 92.85 | 874,929 | 874,929 | 3421 | nan | nan | 6.79 | 6.79 | 0.680 | 19.81 | 591.2 |
+| structured_f25 | 92.96 | 722,062 | 722,062 | 2824 | nan | nan | 4.86 | 4.86 | 0.560 | 16.69 | 484.5 |
+| structured_f50 | 92.67 | 479,598 | 479,598 | 1877 | nan | nan | 2.34 | 2.34 | 0.369 | 10.18 | 317.7 |
+| student_plain | 90.81 | 100,638 | 100,638 | 397 | nan | nan | 1.96 | 1.96 | 0.215 | 9.29 | 73.4 |
+| student_kd | 90.61 | 100,638 | 100,638 | 397 | nan | nan | 1.96 | 1.96 | 0.234 | 9.64 | 73.4 |
+
+## Unstructured pruning: accuracy before/after fine-tune
+
+| scope | target sparsity | acc before FT % | acc after FT % | lat bs1 ms | dense KB | CSR KB |
+|---|---|---|---|---|---|---|
+| global | 0.00 | 92.55 | 92.55 | 0.736 | 3783 | 7564 |
+| global | 0.25 | 92.53 | 92.99 | 0.800 | 3783 | 5675 |
+| global | 0.50 | 92.47 | 93.12 | 0.724 | 3783 | 3787 |
+| global | 0.75 | 91.73 | 93.24 | 0.714 | 3783 | 1898 |
+| global | 0.90 | 82.20 | 92.85 | 0.777 | 3783 | 765 |
+| global | 0.95 | 69.47 | 92.40 | 0.744 | 3783 | 387 |
+| layer | 0.00 | 92.55 | 92.55 | 0.738 | 3783 | 7564 |
+| layer | 0.25 | 92.29 | 93.17 | 0.734 | 3783 | 5675 |
+| layer | 0.50 | 90.54 | 93.07 | 0.748 | 3783 | 3787 |
+| layer | 0.75 | 73.38 | 92.66 | 0.752 | 3783 | 1898 |
+| layer | 0.90 | 44.70 | 90.77 | 0.739 | 3783 | 765 |
+| layer | 0.95 | 16.46 | 86.24 | 0.767 | 3783 | 387 |
+
+## Per-layer sparsity chosen by the global threshold at 90 %
+
+| layer | params | sparsity |
+|---|---|---|
+| conv1 | 144 | 0.111 |
+| conv2 | 4,608 | 0.573 |
+| conv3 | 18,432 | 0.654 |
+| fc1 | 940,800 | 0.907 |
+| fc2 | 3,000 | 0.771 |
+
+## Structured pruning
+
+| filters removed | widths (c1,c2,c3) | params | param reduction | acc before FT % | acc after FT % | lat bs1 ms | lat bs64 ms | speed-up bs64 |
+|---|---|---|---|---|---|---|---|---|
+| 10% | 14,29,58 | 874,929 | 9.6% | 91.97 | 92.85 | 0.680 | 19.81 | 1.10x |
+| 25% | 12,24,48 | 722,062 | 25.4% | 87.28 | 92.96 | 0.560 | 16.69 | 1.31x |
+| 50% | 8,16,32 | 479,598 | 50.4% | 83.14 | 92.67 | 0.369 | 10.18 | 2.14x |
+
+## Distillation (T = 4, alpha = 0.5)
+
+| model | test acc % | params | dense KB | MMACs | lat bs1 ms | lat bs64 ms | train s |
+|---|---|---|---|---|---|---|---|
+| teacher (baseline) | 92.55 | 967,406 | 3783 | 8.28 | 0.776 | 21.79 | 239 |
+| student, no teacher | 90.81 | 100,638 | 397 | 1.96 | 0.215 | 9.29 | 96 |
+| student, KD | 90.61 | 100,638 | 397 | 1.96 | 0.234 | 9.64 | 97 |
+
+## Sparse-kernel benchmark (fc1, median us)
+
+| sparsity | dense bs1 | CSR bs1 | dense bs64 | CSR bs64 |
+|---|---|---|---|---|
+| 0.00 | 171.2 | 1932.9 | 943.1 | 2991.6 |
+| 0.25 | 144.1 | 1076.3 | 688.4 | 1981.0 |
+| 0.50 | 154.9 | 911.6 | 998.2 | 1681.0 |
+| 0.75 | 158.1 | 600.7 | 964.6 | 895.2 |
+| 0.90 | 146.6 | 139.7 | 985.8 | 416.9 |
+| 0.95 | 163.2 | 62.5 | 989.6 | 194.9 |
+
+## Summary by Ch. 9 efficiency pillars
+
+| pillar | metric | Baseline | Global 90 % unstr. | Structured -50 % filters | Student, KD |
+|---|---|---|---|---|---|
+| Data | training samples processed (incl. fine-tune) | 480,000 | 660,000 | 660,000 | 960,000 |
+| Data | extra data / labels needed | labels | none (reuses train set) | none (reuses train set) | none - teacher soft labels |
+| Model | test accuracy % | 92.55 | 92.85 | 92.67 | 90.61 |
+| Model | parameters (non-zero) | 967,406 (967,406) | 967,406 (97,121) | 479,598 (479,598) | 100,638 (100,638) |
+| Model | best on-disk size KB | 3783 | 765 | 1877 | 397 |
+| Compute | MMACs / image (dense kernels) | 8.28 | 8.28 | 2.34 | 1.96 |
+| Compute | MMACs / image (ideal sparse) | 8.28 | 2.98 | 2.34 | 1.96 |
+| Compute | measured latency bs1 / bs64 ms | 0.776 / 21.79 | 0.777 / 22.16 | 0.369 / 10.18 | 0.234 / 9.64 |
+| Energy | est. uJ / image, dense execution | 657.2 | 657.2 | 317.7 | 73.4 |
+| Energy | est. uJ / image, ideal sparse | 657.2 | 75.9 | 317.7 | 73.4 |
+
+Energy = MACs x 4.6 pJ + weights read once from DRAM x 640 pJ/word (Horowitz 2014, 45 nm). An order-of-magnitude estimate, not a measurement.
+
+Done. See ./results/results.md and the PNG figures.

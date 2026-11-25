@@ -1,0 +1,25 @@
+{
+  "model": "baseline",
+  "acc": 0.7827,
+  "params": 967406,
+  "nonzero": 967406,
+  "size_dense_kb": 3782.8330078125,
+  "macs_dense": 8282040,
+  "macs_effective": 8282040,
+  "energy_dense_uj": 657.237224,
+  "energy_effective_uj": 657.237224,
+  "lat_bs1": {
+    "median": 0.596950005274266,
+    "min": 0.5805999971926212,
+    "max": 0.600500003201887
+  },
+  "lat_bs64": {
+    "median": 26.111799998034257,
+    "min": 25.70650000416208,
+    "max": 26.390049992187414
+  },
+  "size_csr_kb": 7564.1025390625,
+  "size_gzip_kb": 3490.509765625,
+  "train_s": 9.963545099992189,
+  "samples_seen": 10000
+}

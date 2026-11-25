@@ -1,0 +1,101 @@
+[
+  {
+    "model": "structured_f10",
+    "acc": 0.9285,
+    "params": 874929,
+    "nonzero": 874929,
+    "size_dense_kb": 3421.4267578125,
+    "macs_dense": 6786168,
+    "macs_effective": 6786168,
+    "energy_dense_uj": 591.1709328,
+    "energy_effective_uj": 591.1709328,
+    "lat_bs1": {
+      "median": 0.6802810000863246,
+      "min": 0.6557714998507436,
+      "max": 0.8443615001851867
+    },
+    "lat_bs64": {
+      "median": 19.8125260001234,
+      "min": 14.753368499896169,
+      "max": 25.032856500274647
+    },
+    "filter_frac": 0.1,
+    "acc_before_ft": 0.9197,
+    "widths": {
+      "c1": 14,
+      "c2": 29,
+      "c3": 58,
+      "hidden": 300,
+      "p_drop": 0.25
+    },
+    "train_s": 86.83976509800004,
+    "samples_seen": 180000,
+    "param_reduction": 0.09559275009665025
+  },
+  {
+    "model": "structured_f25",
+    "acc": 0.9296,
+    "params": 722062,
+    "nonzero": 722062,
+    "size_dense_kb": 2824.4267578125,
+    "macs_dense": 4857528,
+    "macs_effective": 4857528,
+    "energy_dense_uj": 484.4643088,
+    "energy_effective_uj": 484.4643088,
+    "lat_bs1": {
+      "median": 0.5597520000719669,
+      "min": 0.3953359998831729,
+      "max": 0.8130439996421046
+    },
+    "lat_bs64": {
+      "median": 16.692139000042516,
+      "min": 16.478340000048775,
+      "max": 18.095519000098648
+    },
+    "filter_frac": 0.25,
+    "acc_before_ft": 0.8728,
+    "widths": {
+      "c1": 12,
+      "c2": 24,
+      "c3": 48,
+      "hidden": 300,
+      "p_drop": 0.25
+    },
+    "train_s": 69.49839007499986,
+    "samples_seen": 180000,
+    "param_reduction": 0.25361016987696994
+  },
+  {
+    "model": "structured_f50",
+    "acc": 0.9267,
+    "params": 479598,
+    "nonzero": 479598,
+    "size_dense_kb": 1877.3642578125,
+    "macs_dense": 2336184,
+    "macs_effective": 2336184,
+    "energy_dense_uj": 317.6891664,
+    "energy_effective_uj": 317.6891664,
+    "lat_bs1": {
+      "median": 0.36859300007563434,
+      "min": 0.2789339998798823,
+      "max": 0.4145584998695995
+    },
+    "lat_bs64": {
+      "median": 10.17968449991713,
+      "min": 7.552932999942641,
+      "max": 11.254178499939371
+    },
+    "filter_frac": 0.5,
+    "acc_before_ft": 0.8314,
+    "widths": {
+      "c1": 8,
+      "c2": 16,
+      "c3": 32,
+      "hidden": 300,
+      "p_drop": 0.25
+    },
+    "train_s": 40.35839151800019,
+    "samples_seen": 180000,
+    "param_reduction": 0.5042433063264028
+  }
+]
