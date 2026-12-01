@@ -1,0 +1,43 @@
+# Lab 8: every setting that affects the results lives here.
+seed: 42
+output_dir: results
+model_dir: models          # trained weights are saved here (small files) and reused on re-runs
+
+data:
+  root: data               # Fashion-MNIST is downloaded here (or copy the 'data' folder from lab06)
+  val_size: 5000           # 60k official train -> 55k train + 5k validation (same as Labs 3 and 6)
+  mean: 0.2860
+  std: 0.3530
+
+train:                     # baseline CNN and MLP (same recipe as Lab 6)
+  epochs: 5
+  batch_size: 128
+  lr: 0.001
+
+prune:                     # task 5: structured (filter) pruning of the baseline
+  keep_ratio: 0.5          # keep 50% of the filters in each conv layer
+  finetune_epochs: 3
+  finetune_lr: 0.0005
+
+distill:                   # task 5: student with the pruned architecture, trained with the baseline as teacher
+  T: 4.0
+  alpha: 0.3               # loss = alpha*CE + (1-alpha)*T^2*KL
+  epochs: 5
+
+quant:
+  backend: auto            # auto = fbgemm on Intel/AMD, qnnpack on Apple Silicon/ARM
+  calib_images: 500        # task 3: calibration images (manual: 500 random training images)
+
+latency:                   # batch size 1, 1 CPU thread; reported = median of the quietest of 5 blocks
+  warmup: 100
+  runs: 1000
+
+onnx:
+  opset: 17
+  tol: 0.0001              # manual: outputs must match within 1e-4
+  check_images: 1000
+
+quick:                     # used by --quick / --synthetic
+  subset: [6000, 1000, 1000]
+  epochs: 2
+  latency_runs: 100

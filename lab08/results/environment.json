@@ -1,0 +1,12 @@
+{
+  "torch": "2.15.0+cpu",
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpu_count": 8,
+  "quantized_backend": "onednn",
+  "supported_engines": [
+    "onednn"
+  ],
+  "mode": "full"
+}

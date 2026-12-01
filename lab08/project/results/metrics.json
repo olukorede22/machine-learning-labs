@@ -1,0 +1,84 @@
+{
+  "project": "Compact traffic-sign recognition with knowledge distillation",
+  "stage": "baseline = student architecture trained without distillation",
+  "mode": "full",
+  "model": {
+    "name": "SignNet",
+    "widths": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "parameters": 399947,
+    "size_kb": 1575.0,
+    "latency_ms_median_bs1_1thread": 1.159,
+    "latency_ms_p95": 1.328
+  },
+  "validation": {
+    "accuracy": 0.9532,
+    "macro_f1": 0.9399
+  },
+  "test": {
+    "accuracy": 0.9454,
+    "macro_f1": 0.9055
+  },
+  "targets": {
+    "test_accuracy_at_least": 0.95,
+    "latency_ms_at_most": 50,
+    "size_mb_at_most": 5
+  },
+  "meets_targets": {
+    "accuracy": false,
+    "latency": true,
+    "size": true
+  },
+  "training": {
+    "epochs": 15,
+    "seconds": 319.3,
+    "best_val_accuracy": 0.9532,
+    "optimizer": "Adam + cosine schedule",
+    "lr": 0.001,
+    "batch_size": 128,
+    "augmentation": {
+      "rotation_deg": 10,
+      "shift": 0.1,
+      "zoom": 0.1,
+      "brightness": 0.2,
+      "contrast": 0.2
+    },
+    "seed": 42
+  },
+  "data": {
+    "train_images": 21360,
+    "validation_images": 5280,
+    "test_images": 12630,
+    "split": "by track (no leakage)",
+    "normalisation": {
+      "mean": [
+        0.3424,
+        0.3134,
+        0.3227
+      ],
+      "std": [
+        0.2757,
+        0.2626,
+        0.2681
+      ]
+    },
+    "sha256": {
+      "train_images": "87f1c0b68f90c37cc42b19739fd949a9f63efd0d807bf4a841b4b3037359ed71",
+      "validation_images": "130f963a140001b650357b720bf0963e1f2e20a32d31b3fbc11702ea5c29ba55",
+      "test_images": "994698ebb310443f5c982dda656033d0dce828f98b64cb8a8ae84a7b262265ef"
+    },
+    "validation_warnings": [
+      "train image count: 26640 (expected 39209)"
+    ]
+  },
+  "environment": {
+    "torch": "2.15.0+cpu",
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8
+  }
+}

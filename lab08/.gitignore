@@ -1,0 +1,12 @@
+# Lab 8: keep the repo small. Never commit datasets or caches.
+data/
+project/data/
+*.npz
+__pycache__/
+# smoke-test outputs (--quick / --synthetic)
+results_quick/
+results_synthetic/
+models_quick/
+models_synthetic/
+project/results_quick/
+project/results_synthetic/

@@ -1,0 +1,43 @@
+# Project milestone: GTSRB data pipeline + baseline model. Every setting that affects results is here.
+seed: 42
+output_dir: results
+
+data:
+  root: data               # GTSRB is downloaded and unpacked here (not committed to Git)
+  image_size: 32
+  val_fraction: 0.2        # fraction of tracks (physical signs) per class that go to validation
+
+validation:                # expected counts of the official benchmark
+  train_images: 39209
+  test_images: 12630
+
+model:
+  widths: [32, 64, 128, 256]   # 4 conv blocks, about 0.4 M parameters
+
+train:
+  epochs: 15
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+
+augment:                   # train only, no horizontal flips (left/right signs would change meaning)
+  rotation_deg: 10
+  shift: 0.1
+  zoom: 0.1
+  brightness: 0.2
+  contrast: 0.2
+
+latency:                   # batch size 1, 1 CPU thread, median
+  warmup: 50
+  runs: 100
+
+constraints:               # from the approved project proposal
+  min_test_accuracy: 0.95
+  max_latency_ms: 50
+  max_size_mb: 5
+
+quick:                     # used by --quick / --synthetic
+  epochs: 2
+  train: 4000
+  val: 1000
+  test: 1000
