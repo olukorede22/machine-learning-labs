@@ -1,0 +1,13 @@
+workload,kind,size,time_ms,achieved_gflops,achieved_gbs,arith_intensity_flop_per_byte,bound,pct_of_compute_peak,pct_of_bandwidth_peak,attainable_gflops,pct_of_roofline
+matmul 128x128,matmul,128,0.0391,107.4085,,21.3333,compute-bound,28.9355,,371.2,28.9355
+matmul 256x256,matmul,256,0.1014,330.7486,,42.6667,compute-bound,89.1025,,371.2,89.1025
+matmul 512x512,matmul,512,0.7387,363.389,,85.3333,compute-bound,97.8958,,371.2,97.8958
+matmul 1024x1024,matmul,1024,7.1961,298.4233,,170.6667,compute-bound,80.3942,,371.2,80.3942
+matmul 2048x2048,matmul,2048,53.5401,320.8782,,341.3333,compute-bound,86.4435,,371.2,86.4435
+"add N=262,144",add,262144,0.0263,9.9674,119.6093,0.0833,memory-bound,2.6852,175.1234,5.6917,175.1234
+"add N=1,048,576",add,1048576,0.1214,8.6338,103.6057,0.0833,memory-bound,2.3259,151.6921,5.6917,151.6921
+"add N=4,194,304",add,4194304,1.7119,2.4501,29.401,0.0833,memory-bound,0.66,43.0469,5.6917,43.0469
+"add N=16,777,216",add,16777216,7.3673,2.2772,27.3269,0.0833,memory-bound,0.6135,40.0101,5.6917,40.0101
+"add N=33,554,432",add,33554432,14.4814,2.3171,27.8049,0.0833,memory-bound,0.6242,40.7099,5.6917,40.7099
+CNN batch 1 (eager),cnn,1,0.319,6.4686,1.3286,4.8687,memory-bound,1.7426,1.9452,332.5348,1.9452
+CNN batch 128 (eager),cnn,128,10.4342,25.3135,4.2016,6.0247,compute-bound,6.8194,6.1517,371.2,6.8194

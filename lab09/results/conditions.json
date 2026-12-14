@@ -1,0 +1,35 @@
+{
+  "start": {
+    "time": "2026-12-09T19:58:08",
+    "on_ac_power": true,
+    "battery_percent": 24,
+    "background_cpu_load_percent": 15.6,
+    "available_ram_gb": 3.9,
+    "cpu_freq_mhz": 1805,
+    "warnings": [
+      "background CPU load is 15.6%: close other applications"
+    ]
+  },
+  "end": {
+    "time": "2026-12-09T20:00:49",
+    "on_ac_power": true,
+    "battery_percent": 26,
+    "background_cpu_load_percent": 15.4,
+    "available_ram_gb": 3.2,
+    "cpu_freq_mhz": 1805,
+    "warnings": [
+      "background CPU load is 15.4%: close other applications"
+    ]
+  },
+  "environment": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+    "physical_cores": 4,
+    "logical_cpus": 8,
+    "torch": "2.15.0+cpu",
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "mode": "full",
+    "onnxruntime": "1.32.0"
+  }
+}

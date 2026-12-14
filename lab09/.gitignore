@@ -1,0 +1,12 @@
+# Lab 9: never commit datasets or caches
+data/
+__pycache__/
+# smoke-test outputs (--quick / --synthetic)
+results_quick/
+results_synthetic/
+models_quick/
+models_synthetic/
+emissions.csv
+
+.venv/
+.idea/

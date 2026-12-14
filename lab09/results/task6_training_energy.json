@@ -1,0 +1,21 @@
+{
+  "project": "lab09-training",
+  "seconds": 81.70044429996051,
+  "energy_wh": 0.6680565661104617,
+  "cpu_energy_wh": 0.45223253138900016,
+  "ram_energy_wh": 0.21582403472146128,
+  "gpu_energy_wh": 0.0,
+  "co2_g": 0.39321809481261777,
+  "cpu_power_w": 22.694056848614512,
+  "ram_power_w": 10.0,
+  "cpu_model": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+  "country": "Poland",
+  "method": [
+    "?",
+    "windows_emi"
+  ],
+  "epochs": 5,
+  "train_images": 55000,
+  "test_accuracy": 0.8956,
+  "threads": 8
+}

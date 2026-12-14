@@ -1,0 +1,11 @@
+torch>=2.5
+torchvision
+numpy
+pandas
+matplotlib
+pyyaml
+onnx
+onnxruntime
+codecarbon
+psutil
+py-cpuinfo

@@ -1,0 +1,48 @@
+{
+  "training": {
+    "project": "lab09-training",
+    "seconds": 81.70044429996051,
+    "energy_wh": 0.6680565661104617,
+    "cpu_energy_wh": 0.45223253138900016,
+    "ram_energy_wh": 0.21582403472146128,
+    "gpu_energy_wh": 0.0,
+    "co2_g": 0.39321809481261777,
+    "cpu_power_w": 22.694056848614512,
+    "ram_power_w": 10.0,
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+    "country": "Poland",
+    "method": [
+      "?",
+      "windows_emi"
+    ],
+    "epochs": 5,
+    "train_images": 55000,
+    "test_accuracy": 0.8956,
+    "threads": 8
+  },
+  "inference": {
+    "project": "lab09-inference",
+    "seconds": 24.453288300079294,
+    "energy_wh": 0.1678475933344086,
+    "cpu_energy_wh": 0.104485358056,
+    "ram_energy_wh": 0.06336223527840856,
+    "gpu_energy_wh": 0.0,
+    "co2_g": 0.0987950934366329,
+    "cpu_power_w": 29.675601187626686,
+    "ram_power_w": 10.0,
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+    "country": "Poland",
+    "method": [
+      "?",
+      "windows_emi"
+    ]
+  },
+  "per_inference": {
+    "run": "one inference (derived)",
+    "seconds": 0.0002445328830007929,
+    "energy_Wh": 1.6784759333440861e-06,
+    "CO2e_g": 9.87950934366329e-07,
+    "avg_power_W": 24.710432747889843
+  },
+  "break_even_predictions": 398013.789080353
+}

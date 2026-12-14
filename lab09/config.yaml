@@ -1,0 +1,75 @@
+# Lab 9: every setting that affects the results lives here.
+seed: 42
+output_dir: results
+model_dir: models          # the trained CNN is saved here (about 85 KB) and reused on re-runs
+
+data:
+  root: data               # Fashion-MNIST is downloaded here (or copy the 'data' folder from lab08)
+  val_size: 5000
+  mean: 0.2860
+  std: 0.3530
+
+train:                     # the CNN is the Lab 6 / Lab 8 baseline (conv16 - conv32 - linear), same recipe
+  epochs: 5
+  batch_size: 128
+  lr: 0.001
+
+protocol:                  # task 1 (manual): warm-up 10, repetitions 100, seed 42
+  warmup: 10
+  reps: 100
+
+threads: 1                 # CPU threads for tasks 2, 3, 6 and 7 (task 4 varies them)
+
+latency:                   # task 2
+  trials: 10               # extra independent runs, pooled to show how stable p95/p99 are
+  cold_start_processes: 5  # fresh Python processes used to measure the first calls (cold start)
+
+throughput:                # task 3
+  batch_sizes: [1, 2, 4, 8, 16, 32, 64, 128]
+  saturation_gain: 0.10    # "stops improving" = doubling the batch gains less than 10% from here on
+
+scaling:                   # task 4
+  threads: [1, 2, 4, 8, max]   # max = number of logical CPUs
+  batches: [1, 128]            # CNN workloads (batch 1 = the protocol workload)
+  matmul_n: 1024              # extra compute-heavy workload for contrast
+  matmul_reps: 10
+
+roofline:                  # task 5
+  matmul_sizes: [128, 256, 512, 1024, 2048]
+  add_sizes: [262144, 1048576, 4194304, 16777216, 33554432]   # floats per array
+  threads: max
+  warmup: 3
+  reps: 10
+  cnn_batches: [1, 128]
+
+cpu:
+  name: "Intel Core i7-1195G7"
+  peak_gflops: 371.2
+  peak_gbs: 68.3
+  source: "Intel ARK i7-1195G7 (base 2.9 GHz, 4 cores). Peak = 4 cores x 2.9 GHz x 32 FLOPs/cycle; bandwidth = 2 channels x memory speed x 8 bytes"
+
+energy:                    # task 6
+  country_iso_code: POL    # CodeCarbon offline mode: no internet needed; used for the grid carbon intensity
+  measure_power_secs: 1
+  inference_images: 10000  # one inference "pass" = this many test images, batch size 1
+  inference_passes: 10     # repeated so the run lasts long enough to measure
+
+compare:                   # task 7
+  trials: 10               # paired trials: PyTorch and ONNX Runtime alternate, so drift hits both equally
+  batches: [1, 32]
+  tol: 0.0001
+  bootstrap: 10000
+  noise_factor: 2.0        # the difference must exceed this many run-to-run standard deviations
+
+quick:                     # used by --quick / --synthetic (smoke test, not for the report)
+  train_subset: 6000
+  test_subset: 1000
+  epochs: 2
+  reps: 30
+  trials: 3
+  cold_start_processes: 2
+  matmul_sizes: [128, 256, 512]
+  add_sizes: [262144, 1048576, 4194304]
+  inference_images: 500
+  inference_passes: 2
+  bootstrap: 2000
