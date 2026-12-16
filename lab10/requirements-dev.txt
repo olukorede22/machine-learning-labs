@@ -1,0 +1,7 @@
+-r requirements.txt
+# extra tools for your machine: artifact export, load test, plots
+torch>=2.5
+torchvision
+locust>=2.29
+matplotlib
+pandas

@@ -1,0 +1,9 @@
+# service + tests (this is what CI installs: no PyTorch needed to serve or test the model)
+fastapi>=0.110
+uvicorn>=0.29
+onnxruntime>=1.18
+numpy
+scipy
+pydantic>=2
+httpx
+pytest>=8

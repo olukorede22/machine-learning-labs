@@ -1,0 +1,9 @@
+.venv/
+venv/
+.idea/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/*.jsonl
+logs/loadtest/
+results/locust_raw*.json

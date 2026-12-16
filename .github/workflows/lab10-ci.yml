@@ -1,0 +1,35 @@
+name: lab10-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      force_failure:
+        description: "Deliberately fail the regression test (demo of a failing run)"
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: lab10/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests (preprocessing, API, regression, monitoring)
+        env:
+          # only set when the workflow is started by hand with force_failure = true: the accuracy threshold becomes
+          # 0.99, which the model cannot reach, so the regression test fails
+          LAB10_MIN_ACCURACY: ${{ inputs.force_failure && '0.99' || '' }}
+        run: pytest -v
