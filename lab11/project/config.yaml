@@ -1,0 +1,31 @@
+# Task 5: individual project hardening (GTSRB traffic-sign model from the Lab 8 project milestone).
+seed: 42
+paths:
+  lab8_config: ../../lab08/project/config.yaml            # model widths, training recipe, augmentation, split
+  cache: ../../lab08/project/data/cache_32.npz            # preprocessed GTSRB written by the Lab 8 pipeline
+  weights: ../../lab08/project/results/baseline_model.pt  # the model to harden
+  metrics: ../../lab08/project/results/metrics.json
+output_dir: results
+
+corruptions:               # same grid as task 1
+  noise_sigma: [0, 0.05, 0.1, 0.2]
+  blur_radius: [0, 1, 2]
+  brightness: [0.5, 0.75, 1.0, 1.25, 1.5]
+  noise_repeats: 3
+
+slices:
+  min_n: 100               # a slice needs at least this many test images to be a candidate weakness
+  min_n_class: 50          # same for single classes (the smallest GTSRB test classes have 60 images)
+  quantile_bins: 4         # brightness / contrast / sharpness quartiles
+
+fix:
+  target: auto             # auto = the candidate with the largest accuracy gap; or e.g. noise, blur, dark, bright, slice:brightness_Q1, class:14
+  aug_prob: 0.25           # share of training images that receive the targeted corruption
+  oversample: 3            # copies of the images of a weak class / class group per epoch
+  noise_max: 0.2
+  blur_max: 2.0
+  dark_range: [0.35, 1.0]
+  bright_range: [1.0, 1.6]
+  contrast_range: [0.4, 1.0]
+  accept_min_gain: 0.01    # the fix counts as successful if the weak metric improves by this much ...
+  accept_max_clean_loss: 0.01   # ... and clean accuracy drops by at most this much

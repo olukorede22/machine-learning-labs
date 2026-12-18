@@ -1,0 +1,26 @@
+{
+  "model": "GTSRB SignNet",
+  "test_images": 12630,
+  "weakness": {
+    "key": "noise",
+    "name": "Gaussian noise sigma 0.2",
+    "description": "86.1 points below clean accuracy"
+  },
+  "fix": {
+    "description": "extra 'noise' augmentation on a random 25% of every batch",
+    "epochs": 15,
+    "successful": false
+  },
+  "before": {
+    "clean_accuracy": 0.9454473257064819,
+    "weak_metric": 0.08424386133750279
+  },
+  "after": {
+    "clean_accuracy": 0.9240697026252747,
+    "weak_metric": 0.7118764917055765
+  },
+  "baseline_metrics": {
+    "accuracy": 0.9454,
+    "macro_f1": 0.9055
+  }
+}

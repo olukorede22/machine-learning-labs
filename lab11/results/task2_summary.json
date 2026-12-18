@@ -1,0 +1,89 @@
+{
+  "main_model": "adv_eps0.03",
+  "train_eps": 0.03,
+  "fgsm": [
+    {
+      "epsilon": 0.0,
+      "baseline": 0.8952999711036682,
+      "adv_eps0.03": 0.8790000081062317,
+      "adv_eps0.01": 0.8914999961853027,
+      "adv_eps0.1": 0.8428999781608582
+    },
+    {
+      "epsilon": 0.01,
+      "baseline": 0.8133,
+      "adv_eps0.03": 0.8479,
+      "adv_eps0.01": 0.8442,
+      "adv_eps0.1": 0.8249
+    },
+    {
+      "epsilon": 0.02,
+      "baseline": 0.7149,
+      "adv_eps0.03": 0.82,
+      "adv_eps0.01": 0.7883,
+      "adv_eps0.1": 0.808
+    },
+    {
+      "epsilon": 0.05,
+      "baseline": 0.4417,
+      "adv_eps0.03": 0.7172,
+      "adv_eps0.01": 0.6041,
+      "adv_eps0.1": 0.7668
+    },
+    {
+      "epsilon": 0.1,
+      "baseline": 0.1586,
+      "adv_eps0.03": 0.5201,
+      "adv_eps0.01": 0.2976,
+      "adv_eps0.1": 0.6969
+    }
+  ],
+  "tradeoff": [
+    {
+      "model": "baseline",
+      "train_eps": 0.0,
+      "clean_acc": 0.8952999711036682,
+      "FGSM@0.03": 0.618,
+      "FGSM@0.05": 0.4417,
+      "FGSM@0.1": 0.1586,
+      "PGD10@0.03": 0.5469,
+      "PGD10@0.1": 0.0373
+    },
+    {
+      "model": "adv_eps0.01",
+      "train_eps": 0.01,
+      "clean_acc": 0.8914999961853027,
+      "FGSM@0.03": 0.7309,
+      "FGSM@0.05": 0.6041,
+      "FGSM@0.1": 0.2976,
+      "PGD10@0.03": 0.6975,
+      "PGD10@0.1": 0.121
+    },
+    {
+      "model": "adv_eps0.03",
+      "train_eps": 0.03,
+      "clean_acc": 0.8790000081062317,
+      "FGSM@0.03": 0.7889,
+      "FGSM@0.05": 0.7172,
+      "FGSM@0.1": 0.5201,
+      "PGD10@0.03": 0.7751,
+      "PGD10@0.1": 0.3426
+    },
+    {
+      "model": "adv_eps0.1",
+      "train_eps": 0.1,
+      "clean_acc": 0.8428999781608582,
+      "FGSM@0.03": 0.7938,
+      "FGSM@0.05": 0.7668,
+      "FGSM@0.1": 0.6969,
+      "PGD10@0.03": 0.7781,
+      "PGD10@0.1": 0.5664
+    }
+  ],
+  "notes": [
+    "Baseline: 0.8953 clean -> 0.1586 at epsilon 0.1 (an epsilon of 0.1 changes each pixel by at most 10% of the range).",
+    "Adversarially trained (eps 0.03): 0.8790 clean -> 0.5201 at epsilon 0.1.",
+    "Adversarial training (eps 0.03) changes clean accuracy by -1.63 points and FGSM@0.03 accuracy by +17.09 points (0.6180 -> 0.7889).",
+    "Under the stronger PGD-10 attack at eps 0.03 the adversarially trained model keeps 0.7751 (baseline 0.5469). If this were close to 0 while FGSM looked good, the defence would only hide the gradient."
+  ]
+}

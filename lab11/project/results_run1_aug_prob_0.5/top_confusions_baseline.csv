@@ -1,0 +1,11 @@
+true,predicted,count,same_family
+30 Beware of ice/snow,28 Children crossing,42,True
+30 Beware of ice/snow,29 Bicycles crossing,27,True
+8 Speed limit 120,5 Speed limit 80,27,True
+0 Speed limit 20,1 Speed limit 30,25,True
+4 Speed limit 70,1 Speed limit 30,25,True
+11 Right-of-way at next intersection,30 Beware of ice/snow,25,True
+2 Speed limit 50,1 Speed limit 30,25,True
+17 No entry,2 Speed limit 50,23,False
+9 No passing,3 Speed limit 60,21,False
+17 No entry,9 No passing,20,True

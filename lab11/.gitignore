@@ -1,0 +1,9 @@
+.venv/
+venv/
+.idea/
+__pycache__/
+*.pyc
+data/
+results_quick/
+models/*_quick.pt
+project/results_quick/

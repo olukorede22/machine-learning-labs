@@ -1,0 +1,44 @@
+# Lab 11: every setting that affects the results lives here.
+seed: 42
+output_dir: results
+model_dir: models
+
+data:                      # Fashion-MNIST (same split as Lab 8: 55k train / 5k validation / 10k test)
+  root: ../lab08/data
+  val_size: 5000
+  mean: 0.2860
+  std: 0.3530
+
+baseline:                  # task 1/2 model = Lab 8 baseline CNN (re-trained with the Lab 8 recipe if the file is missing)
+  weights: ../lab08/models/baseline.pt
+  epochs: 5
+  lr: 0.001
+  batch_size: 128
+
+corruptions:               # task 1 (manual values)
+  noise_sigma: [0, 0.05, 0.1, 0.2]
+  blur_radius: [0, 1, 2]
+  brightness: [0.5, 0.75, 1.0, 1.25, 1.5]
+  noise_repeats: 3         # noise is random: mean +- std over this many draws
+
+fgsm:                      # task 2 (manual values)
+  eps: [0, 0.01, 0.02, 0.05, 0.1]
+  pgd_steps: 10            # extra check with a stronger attack
+  pgd_eps: [0.03, 0.1]
+
+adv:                       # adversarial training: every batch = 50% clean + 50% FGSM examples
+  train_eps: 0.03          # manual value
+  epochs: 5                # same as the baseline, so the comparison is fair
+  extra_train_eps: [0.01, 0.1]   # additional models to draw the clean-vs-robust trade-off curve ([] = skip)
+
+fairness:                  # task 3 (Adult census income)
+  test_size: 0.3
+  min_group_size: 30       # groups smaller than this are shown but ignored in max/min differences
+  bootstrap: 300           # resamples for the 95% intervals of the two differences
+  C: 1.0                   # logistic regression regularisation
+  drop_features: [fnlwgt, education]   # fnlwgt = census sampling weight; education duplicates education-num
+
+quick:                     # used by --quick (smoke test)
+  test_subset: 2000
+  train_subset: 10000
+  epochs: 1

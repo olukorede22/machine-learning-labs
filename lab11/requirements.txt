@@ -1,0 +1,7 @@
+torch>=2.5
+torchvision
+numpy
+pandas
+scikit-learn
+matplotlib
+pyyaml

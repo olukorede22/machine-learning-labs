@@ -1,0 +1,83 @@
+{
+  "clean_accuracy": 0.8952999711036682,
+  "table": [
+    {
+      "corruption": "gaussian_noise",
+      "severity": 0.0,
+      "accuracy": 0.8952999711036682,
+      "std": 0.0
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 0.05,
+      "accuracy": 0.8837000131607056,
+      "std": 0.001576907608314166
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 0.1,
+      "accuracy": 0.849400003751119,
+      "std": 0.001416563850907703
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 0.2,
+      "accuracy": 0.6466666658719381,
+      "std": 0.002673732251608322
+    },
+    {
+      "corruption": "blur",
+      "severity": 0.0,
+      "accuracy": 0.8952999711036682,
+      "std": 0.0
+    },
+    {
+      "corruption": "blur",
+      "severity": 1.0,
+      "accuracy": 0.8191999793052673,
+      "std": 0.0
+    },
+    {
+      "corruption": "blur",
+      "severity": 2.0,
+      "accuracy": 0.6029000282287598,
+      "std": 0.0
+    },
+    {
+      "corruption": "brightness",
+      "severity": 0.5,
+      "accuracy": 0.8482000231742859,
+      "std": 0.0
+    },
+    {
+      "corruption": "brightness",
+      "severity": 0.75,
+      "accuracy": 0.8907999992370605,
+      "std": 0.0
+    },
+    {
+      "corruption": "brightness",
+      "severity": 1.0,
+      "accuracy": 0.8952999711036682,
+      "std": 0.0
+    },
+    {
+      "corruption": "brightness",
+      "severity": 1.25,
+      "accuracy": 0.890500009059906,
+      "std": 0.0
+    },
+    {
+      "corruption": "brightness",
+      "severity": 1.5,
+      "accuracy": 0.8853999972343445,
+      "std": 0.0
+    }
+  ],
+  "notes": [
+    "Clean test accuracy 0.8953 (the severity-0 / factor-1.0 rows equal it).",
+    "Worst noise setting: severity 0.2 -> accuracy 0.6467 (24.9 points below clean).",
+    "Worst blur setting: severity 2 -> accuracy 0.6029 (29.2 points below clean).",
+    "Worst brightness setting: severity 0.5 -> accuracy 0.8482 (4.7 points below clean)."
+  ]
+}
